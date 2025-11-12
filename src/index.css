@@ -1,0 +1,132 @@
+/* --- Global & Container Styles --- */
+body {
+    background-color: #f4f7f6;
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.inbox-viewer-container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 25px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.main-header {
+    text-align: center;
+    color: #1e40af;
+    margin-bottom: 30px;
+    font-size: 2rem;
+}
+
+.section-header {
+    margin-top: 30px;
+    margin-bottom: 15px;
+    color: #4b5563;
+    border-bottom: 2px solid #e5e7eb;
+    padding-bottom: 5px;
+}
+
+/* --- Mailbox Selector Buttons --- */
+.mailbox-selector {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.mailbox-selector button {
+    padding: 10px 20px;
+    border: 1px solid #d1d5db;
+    background-color: #f9fafb;
+    color: #374151;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.2s;
+}
+
+.mailbox-selector button:hover {
+    background-color: #e5e7eb;
+}
+
+.mailbox-selector button.active {
+    background-color: #1e40af;
+    color: white;
+    border-color: #1e40af;
+    font-weight: 600;
+}
+
+/* --- Email List --- */
+.email-list {
+    list-style: none;
+    padding: 0;
+}
+
+.email-item {
+    display: grid;
+    /* Columns: Sender (200px), Subject (flexible), Tag (100px) */
+    grid-template-columns: 200px 1fr 100px; 
+    align-items: center;
+    padding: 15px 10px;
+    border-bottom: 1px solid #f3f4f6;
+    cursor: pointer;
+    transition: background-color 0.1s;
+}
+
+.email-item:hover {
+    background-color: #eff6ff;
+}
+
+/* Unread Status Styling (Conditional Rendering) */
+.email-item.unread {
+    background-color: #f0f4ff; /* Light blue background for unread */
+}
+
+.email-item.read {
+    color: #6b7280;
+}
+
+.email-item .sender {
+    font-weight: 500;
+    color: #1f2937;
+}
+
+.email-item .subject {
+    padding-left: 20px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* The subject is bold for unread emails (Ternary Operator) */
+.email-item .subject.bold {
+    font-weight: 700;
+    color: #000;
+}
+
+.email-item .mailbox-tag {
+    text-align: right;
+    font-size: 0.8rem;
+    color: #9ca3af;
+    text-transform: capitalize;
+}
+
+/* --- Empty Message --- */
+.empty-message {
+    text-align: center;
+    padding: 50px 20px;
+    background-color: #fffde7;
+    border: 2px dashed #fcd34d;
+    border-radius: 10px;
+    color: #78350f;
+    font-size: 1.1rem;
+}
+
+.empty-message p:first-child {
+    font-weight: 600;
+    margin-bottom: 10px;
+}
